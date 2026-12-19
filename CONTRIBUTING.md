@@ -112,5 +112,9 @@ Enhancement suggestions are tracked as [GitHub issues](/issues).
 
 All PRs should be created against the v5-develop branch.
 
+### Changing GitHub Actions workflows
+
+The actions used by the workflows are locked to commits in `.github/workflows/actions.lock`. When you add, remove or update a `uses:` line, install the extension once with `gh extension install github/gh-actions-lock`, run `gh actions-lock` at the repository root and commit the updated lockfile with your workflow change.
+
 ## Attribution
 This guide is based on the **contributing.md**. [Make your own](https://contributing.md/)!
