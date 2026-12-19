@@ -5,6 +5,9 @@ on:
 
 name: React Release
 
+permissions:
+  contents: read
+
 jobs:
   check-dockerfiles-token:
     name: Check Dockerfiles Token
@@ -46,6 +49,9 @@ jobs:
     name: Upload Release Asset
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # softprops/action-gh-release uploads the tarballs to the release
+      attestations: read # gh attestation verify reads the invoiceninja/app attestations
     steps:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -58,6 +64,7 @@ jobs:
         with:
           ref: v5-develop
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Install composer dependencies
         run: |
